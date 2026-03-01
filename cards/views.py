@@ -69,6 +69,7 @@ def review_topic():
             return redirect(url_for('study.review_topic'))
             
     if request.method == 'GET':   
+        cards_data = []
         try:
             topics_data = {level: Topic.query.filter_by(
                     user_id =current_user.id,
@@ -76,14 +77,14 @@ def review_topic():
                 ).all()
                 for level in ['beginner', 'intermediate', 'advanced']
             }
-
             cards_data = Card.query.join(Topic).filter(
                 Topic.user_id == current_user.id
             ).all()
-
+            
         except Exception as e:
             print(f'error: {e}')
             flash('an error occurred!', 'danger')
+
         return  render_template('review.html', topics_data=topics_data, cards_data=cards_data)
 
 @study.route('/chat', methods=['GET', 'POST'])
