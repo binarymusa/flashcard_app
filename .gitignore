@@ -1,14 +1,15 @@
 # Virtual environment
 flashcrds/
-migrations/
-
 # Environment files
 .env
 .venv
-instance/
+
+# database miggrations
+migrations/
 
 # Python and flask caches
 __pycache__/
+instance/__pycache__
 *.py[cod]
 *$py.class
 
@@ -38,7 +39,6 @@ htmlcov/
 *.pot
 
 # Flask stuff:
-instance/
 .webassets-cache
 
 # pyenv
